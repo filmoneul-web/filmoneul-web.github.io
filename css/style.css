@@ -1,15 +1,17 @@
 /* film oneul — 공통 스타일 (흰색 테마) */
 /* 프리텐다드 폰트 (상단바에 사용) */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* Outfit 폰트 (상단 영문 메뉴에 사용) */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap");
 :root{
   --bg:#ffffff;
   --ink:#111111;
   --mid:#6b6b70;
   --line:#e6e6ea;
-  --header-h:72px;
+  --header-h:88px;
   --pad:48px;                 /* 좌우 여백 */
-  --logo-h:30px;              /* 상단바 로고 높이 = 메뉴 글자(15px)의 2배 */
-  --logo-ratio:2.5845;        /* 로고 가로/세로 비율 (734×284) */
+  --logo-h:42px;              /* 상단바 로고 높이 (가로 약 109px) */
+  --logo-ratio:2.586;         /* 로고 가로/세로 비율 (556×215) */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -24,19 +26,19 @@ a{color:inherit;text-decoration:none}
 .site-header{
   position:sticky;top:0;z-index:50;
   height:var(--header-h);
-  display:flex;align-items:center;gap:56px;
+  display:flex;align-items:center;gap:44px;
   padding:0 var(--pad);
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
+  background:#000;                 /* 상단바: 검정 */
+  border-bottom:1px solid #000;
 }
 .logo{display:flex;align-items:center;flex-shrink:0}
 .logo img{display:block;height:var(--logo-h);width:auto}
-/* 상단 메뉴: 프리텐다드, 검정, 18px (모바일 15px) */
-.site-nav{display:flex;gap:40px;font-size:18px;font-weight:600;
-  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-.site-nav a{position:relative;padding:6px 0;color:#000}
+/* 상단 메뉴: Outfit 영문 대문자, 흰색, 12px, 얇게(300), 글자 간격 2px */
+.site-nav{display:flex;gap:24px;font-size:12px;font-weight:300;letter-spacing:2px;text-transform:uppercase;
+  font-family:Outfit,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.site-nav a{position:relative;padding:6px 0;color:#fff}
 .site-nav a[aria-current="page"]::after{
-  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#000;
+  content:"";position:absolute;left:0;right:2px;bottom:0;height:1px;background:#fff;
 }
 
 /* 포트폴리오 하위 메뉴: 마우스를 올리면 4개 페이지가 펼쳐짐 */
@@ -49,12 +51,23 @@ a{color:inherit;text-decoration:none}
 .nav-item:hover .sub,.nav-item:focus-within .sub{opacity:1;visibility:visible;transform:none}
 .nav-item .sub-box{
   display:flex;flex-direction:column;min-width:180px;padding:8px 0;
-  background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08);
+  background:#000;border:1px solid #2a2a2a;box-shadow:0 10px 30px rgba(0,0,0,.25);
 }
-.site-nav .sub a{padding:10px 20px;font-size:16px;font-weight:500;white-space:nowrap}
-.site-nav .sub a:hover{background:#f4f4f5}
+.site-nav .sub a{padding:10px 20px;font-size:14px;font-weight:400;letter-spacing:.5px;text-transform:none;
+  font-family:"Pretendard Variable",Pretendard,sans-serif;white-space:nowrap;color:rgba(255,255,255,.8)}
+.site-nav .sub a:hover{background:#1c1c1c;color:#fff}
+.site-nav .sub a[aria-current="page"]{color:#fff}
 .site-nav .sub a[aria-current="page"]{font-weight:700}
 .site-nav .sub a[aria-current="page"]::after{display:none}
+
+/* 흰색 상단바 (포트폴리오 페이지): 흰 배경, 검정 글자, 검정 로고 */
+.site-header.light{background:#fff;border-bottom-color:var(--line)}
+.site-header.light .site-nav a{color:#000}
+.site-header.light .site-nav a[aria-current="page"]::after{background:#000}
+.site-header.light .sub-box{background:#fff;border-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.site-header.light .site-nav .sub a{color:#555}
+.site-header.light .site-nav .sub a:hover{background:#f4f4f5;color:#000}
+.site-header.light .site-nav .sub a[aria-current="page"]{color:#000}
 
 /* ===== 홈: 전체 화면 배경 영상 ===== */
 .hero{
@@ -125,7 +138,7 @@ html.snap .works{
 
 /* ===== 포트폴리오: 분류 탭 (4개 페이지) ===== */
 .pf{padding:28px var(--pad) 120px}
-.pf-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:52px}
+.pf-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:52px}
 .pf-tab{
   display:flex;flex-direction:column;gap:12px;padding:26px 24px 28px;
   background:#f4f4f5;border:1px solid var(--line);transition:background .15s,border-color .15s;
@@ -154,6 +167,70 @@ html.snap .works{
 /* 포트폴리오: 준비 중 */
 .pf-soon{min-height:42vh;display:flex;align-items:center;justify-content:center}
 
+/* ===== Contact 페이지 ===== */
+.contact{max-width:960px;margin:0 auto;padding:88px var(--pad) 120px}
+.contact-title{
+  font-family:Outfit,"Pretendard Variable",Pretendard,sans-serif;
+  font-size:clamp(48px,8vw,104px);font-weight:500;letter-spacing:-.03em;line-height:1;
+}
+.contact-hours{margin-top:20px;font-size:16px;color:var(--mid)}
+
+.inquiry-form{margin-top:64px;display:flex;flex-direction:column;gap:28px;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.field{display:flex;flex-direction:column;gap:10px;border:0;min-width:0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.field > label,.field legend{font-size:15px;font-weight:700}
+.field legend{margin-bottom:10px}
+.field legend small{font-weight:400;color:var(--mid);font-size:13px}
+.req{color:#d33}
+.inquiry-form input[type=text],.inquiry-form input[type=date],.inquiry-form textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);
+  padding:14px 16px;border:1px solid #d6d6db;background:#fff;border-radius:0;
+  transition:border-color .15s;
+}
+.inquiry-form textarea{resize:vertical;line-height:1.6}
+.inquiry-form input:focus,.inquiry-form textarea:focus{outline:none;border-color:var(--ink)}
+.inquiry-form ::placeholder{color:#a5a5ab}
+.with-unit{display:flex;align-items:center;gap:10px}
+.with-unit span{font-size:15px;color:var(--mid)}
+.due{display:flex;align-items:center;gap:16px}
+.due input[type=date]{flex:1}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.check input{width:18px;height:18px;accent-color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:10px 18px;border:1px solid #d6d6db;font-size:15px;cursor:pointer;transition:all .15s}
+.chip span:hover{border-color:var(--ink)}
+.chip input:checked + span{background:#000;border-color:#000;color:#fff}
+.chip input:focus-visible + span{outline:2px solid #000;outline-offset:2px}
+.agree{white-space:normal;color:#444}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-msg{min-height:1.5em;font-size:15px;font-weight:600}
+.form-msg.error{color:#d33}
+.form-msg.ok{color:#1a7f4b}
+.submit{
+  align-self:flex-start;padding:16px 48px;border:0;background:#000;color:#fff;
+  font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .15s;
+}
+.submit:hover{opacity:.85}
+.submit:disabled{opacity:.5;cursor:default}
+
+.contact-map{margin-top:120px}
+.contact-map h2{font-family:Outfit,sans-serif;font-size:28px;font-weight:500;letter-spacing:-.01em}
+.contact-map .addr{margin-top:8px;font-size:16px;color:#444}
+.map-frame{margin-top:24px;aspect-ratio:16/8;background:#eee}
+.map-frame iframe{width:100%;height:100%;border:0;display:block}
+
+/* ===== 맨 아래 정보란 ===== */
+.site-footer{background:#000;color:rgba(255,255,255,.75);padding:56px var(--pad) 40px;font-size:14px}
+.footer-inner{display:flex;gap:64px;align-items:flex-start;flex-wrap:wrap}
+.footer-logo{height:36px;width:auto;display:block}
+.footer-info{display:flex;flex-direction:column;gap:10px}
+.footer-info div{display:flex;gap:16px}
+.footer-info dt{width:84px;flex-shrink:0;font-family:Outfit,sans-serif;font-weight:300;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#fff;padding-top:2px}
+.footer-info a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+.copyright{margin-top:40px;font-size:12px;color:rgba(255,255,255,.5)}
+
 /* ===== 오른쪽 아래 고정 문의하기 버튼 ===== */
 /* 문의하기: 말풍선 아이콘 이미지 (누르면 Contact 페이지로 이동) */
 .inquiry{
@@ -165,16 +242,23 @@ html.snap .works{
 .inquiry:hover{transform:translateY(-3px) scale(1.05)}
 
 @media(max-width:760px){
-  :root{--header-h:60px;--pad:20px;--logo-h:26px}   /* 로고 = 메뉴 글자(13px)의 2배 */
-  .site-header{gap:22px}
+  :root{--header-h:64px;--pad:20px;--logo-h:28px}
+  .site-header{gap:16px}
   .inquiry{right:24px;bottom:24px;width:56px;height:56px}
-  .site-nav{gap:18px;font-size:15px}
+  .site-nav{gap:12px;font-size:11px;letter-spacing:1px}
   .works{padding:64px 20px 80px}
   .pf-tabs{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:36px}
   .pf-tab{padding:16px 14px;gap:6px}
   .pf-tab small{font-size:11px}
   .pf-tab strong{font-size:16px}
   .work-grid{grid-template-columns:1fr;gap:40px}
+  .contact{padding:56px var(--pad) 80px}
+  .inquiry-form{margin-top:44px}
+  .field-row{grid-template-columns:1fr}
+  .contact-map{margin-top:80px}
+  .map-frame{aspect-ratio:4/3}
+  .footer-inner{flex-direction:column;gap:28px}
+  .footer-info div{flex-direction:column;gap:4px}
 }
 @media(min-width:761px) and (max-width:1100px){
   .work-grid{grid-template-columns:repeat(2,1fr)}
