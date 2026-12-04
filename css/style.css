@@ -231,19 +231,31 @@ html.snap .works{
 .copyright{margin-top:24px;font-size:12px;color:rgba(255,255,255,.5)}
 
 /* ===== 오른쪽 아래 고정 문의하기 버튼 ===== */
-/* 문의하기: 말풍선 아이콘 이미지 (누르면 Contact 페이지로 이동) */
-.inquiry{
-  position:fixed;right:40px;bottom:40px;z-index:60;   /* 예전 24px → 왼쪽 위로 16px씩 이동 */
-  display:block;width:64px;height:64px;
-  transition:transform .15s;
+/* 오른쪽 아래 두 버튼: 둘 다 알약 모양, 아이콘 + 글씨 한 줄, 오른쪽 끝 맞춤
+   - 문의하기: 페트롤 블루, 흰 물음표 말풍선 아이콘(Lucide, ISC 라이선스) → Contact 페이지
+   - 카카오톡 상담: 노란색, 말풍선 아이콘 → 카카오톡 채팅 (새 창) */
+.inquiry,.kakao-chat{
+  position:fixed;right:40px;z-index:60;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:46px;padding:0 22px 0 18px;border-radius:999px;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+  transition:transform .15s,box-shadow .15s,background .15s;
 }
-.inquiry img{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 12px rgba(0,0,0,.28))}
-.inquiry:hover{transform:translateY(-3px) scale(1.05)}
+.inquiry svg,.kakao-chat svg{width:18px;height:18px;display:block;flex-shrink:0}
+.inquiry:hover,.kakao-chat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.26)}
+.inquiry{bottom:40px;background:#1F5E6E;color:#fff}
+.inquiry:hover{background:#184F5D}
+.kakao-chat{bottom:calc(40px + 46px + 12px);background:#FEE500;color:#191919}
 
 @media(max-width:760px){
   :root{--header-h:64px;--pad:20px;--logo-h:28px}
   .site-header{gap:16px}
-  .inquiry{right:24px;bottom:24px;width:56px;height:56px}
+  .inquiry,.kakao-chat{right:20px;height:42px;padding:0 18px 0 15px;font-size:13px;gap:6px}
+  .inquiry svg,.kakao-chat svg{width:17px;height:17px}
+  .inquiry{bottom:20px}
+  .kakao-chat{bottom:calc(20px + 42px + 10px)}
   .site-nav{gap:12px;font-size:11px;letter-spacing:1px}
   .works{padding:64px 20px 80px}
   .pf-tabs{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:36px}
