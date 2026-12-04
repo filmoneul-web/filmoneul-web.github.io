@@ -204,7 +204,8 @@ html.snap .works{
 .chip input:focus-visible + span{outline:2px solid #000;outline-offset:2px}
 .agree{white-space:normal;color:#444}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-msg{min-height:1.5em;font-size:15px;font-weight:600}
+.form-msg{font-size:15px;font-weight:600}
+.form-msg:empty{display:none} /* 안내 문구가 없을 땐 자리 차지 안 함 → 버튼이 동의란 바로 아래로 */
 .form-msg.error{color:#d33}
 .form-msg.ok{color:#1a7f4b}
 .submit{
@@ -221,14 +222,14 @@ html.snap .works{
 .map-frame iframe{width:100%;height:100%;border:0;display:block}
 
 /* ===== 맨 아래 정보란 ===== */
-.site-footer{background:#000;color:rgba(255,255,255,.75);padding:56px var(--pad) 40px;font-size:14px}
+.site-footer{background:#fff;color:#333;border-top:1px solid var(--line);padding:56px var(--pad) 40px;font-size:14px}
 .footer-inner{display:flex;flex-direction:column;gap:24px;align-items:flex-start}   /* 로고·정보·카피라이트를 왼쪽에 세로로 모음 */
 .footer-logo{height:36px;width:auto;display:block}
 .footer-info{display:flex;flex-direction:column;gap:10px}
 .footer-info div{display:flex;gap:16px}
-.footer-info dt{width:84px;flex-shrink:0;font-family:Outfit,sans-serif;font-weight:300;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#fff;padding-top:2px}
-.footer-info a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
-.copyright{margin-top:24px;font-size:12px;color:rgba(255,255,255,.5)}
+.footer-info dt{width:84px;flex-shrink:0;font-family:Outfit,sans-serif;font-weight:300;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#000;padding-top:2px}
+.footer-info a{color:#000;border-bottom:1px solid rgba(0,0,0,.35)}
+.copyright{margin-top:24px;font-size:12px;color:#888}
 
 /* ===== 오른쪽 아래 고정 문의하기 버튼 ===== */
 /* 오른쪽 아래 두 버튼: 둘 다 알약 모양, 아이콘 + 글씨 한 줄, 오른쪽 끝 맞춤
