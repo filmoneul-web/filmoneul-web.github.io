@@ -171,9 +171,9 @@ html.snap .works{
 .contact{max-width:960px;margin:0 auto;padding:88px var(--pad) 120px}
 .contact-title{
   font-family:Outfit,"Pretendard Variable",Pretendard,sans-serif;
-  font-size:clamp(48px,8vw,104px);font-weight:500;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(28px,4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1;
+  text-align:center;   /* 예전 크기(최대 104px)의 절반, 가운데 정렬 */
 }
-.contact-hours{margin-top:20px;font-size:16px;color:var(--mid)}
 
 .inquiry-form{margin-top:64px;display:flex;flex-direction:column;gap:28px;
   font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -191,8 +191,7 @@ html.snap .works{
 .inquiry-form textarea{resize:vertical;line-height:1.6}
 .inquiry-form input:focus,.inquiry-form textarea:focus{outline:none;border-color:var(--ink)}
 .inquiry-form ::placeholder{color:#a5a5ab}
-.with-unit{display:flex;align-items:center;gap:10px}
-.with-unit span{font-size:15px;color:var(--mid)}
+.hint{font-size:13px;color:var(--mid);line-height:1.6}
 .due{display:flex;align-items:center;gap:16px}
 .due input[type=date]{flex:1}
 .check{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;white-space:nowrap}
@@ -223,13 +222,13 @@ html.snap .works{
 
 /* ===== 맨 아래 정보란 ===== */
 .site-footer{background:#000;color:rgba(255,255,255,.75);padding:56px var(--pad) 40px;font-size:14px}
-.footer-inner{display:flex;gap:64px;align-items:flex-start;flex-wrap:wrap}
+.footer-inner{display:flex;flex-direction:column;gap:24px;align-items:flex-start}   /* 로고·정보·카피라이트를 왼쪽에 세로로 모음 */
 .footer-logo{height:36px;width:auto;display:block}
 .footer-info{display:flex;flex-direction:column;gap:10px}
 .footer-info div{display:flex;gap:16px}
 .footer-info dt{width:84px;flex-shrink:0;font-family:Outfit,sans-serif;font-weight:300;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#fff;padding-top:2px}
 .footer-info a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
-.copyright{margin-top:40px;font-size:12px;color:rgba(255,255,255,.5)}
+.copyright{margin-top:24px;font-size:12px;color:rgba(255,255,255,.5)}
 
 /* ===== 오른쪽 아래 고정 문의하기 버튼 ===== */
 /* 문의하기: 말풍선 아이콘 이미지 (누르면 Contact 페이지로 이동) */
@@ -257,7 +256,6 @@ html.snap .works{
   .field-row{grid-template-columns:1fr}
   .contact-map{margin-top:80px}
   .map-frame{aspect-ratio:4/3}
-  .footer-inner{flex-direction:column;gap:28px}
   .footer-info div{flex-direction:column;gap:4px}
 }
 @media(min-width:761px) and (max-width:1100px){

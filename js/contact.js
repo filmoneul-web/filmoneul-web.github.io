@@ -15,13 +15,6 @@
   // '협의 가능'을 고르면 날짜는 비워도 됨
   flex.addEventListener('change', function () { due.required = !flex.checked; });
 
-  // 예산 칸: 숫자에 쉼표 자동 표시
-  var budget = document.getElementById('f-budget');
-  budget.addEventListener('input', function () {
-    var digits = budget.value.replace(/[^\d]/g, '');
-    budget.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
-  });
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 

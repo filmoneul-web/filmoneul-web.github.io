@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Film Oneul</title>
 <meta name="description" content="필름오늘 Film Oneul 프로젝트 문의">
-<link rel="stylesheet" href="../css/style.css?v=7">
+<link rel="stylesheet" href="../css/style.css?v=10">
 </head>
 <body>
 
 <header class="site-header">
-  <a class="logo" href="../"><img src="../images/logo-white.png" alt="필름오늘 Film Oneul"></a>
+  <a class="logo" href="../"><img src="../images/logo-white.png?v=2" alt="필름오늘 Film Oneul"></a>
   <nav class="site-nav">
     <a href="../">Home</a>
     <div class="nav-item">
@@ -30,7 +30,6 @@
 
 <main class="contact">
   <h1 class="contact-title">Contact Us</h1>
-  <p class="contact-hours">상담 가능 시간 · 평일 10:00 – 18:00</p>
 
   <!--
     문의 폼: 보내면 구글 시트에 한 줄씩 저장됩니다.
@@ -56,10 +55,8 @@
     <div class="field-row">
       <div class="field">
         <label for="f-budget">대략적인 예산</label>
-        <div class="with-unit">
-          <input id="f-budget" name="budget" type="text" inputmode="numeric" placeholder="예) 3,000,000">
-          <span>원</span>
-        </div>
+        <input id="f-budget" name="budget" type="text" placeholder="예산 범위를 알려주세요. 미정이어도 괜찮아요.">
+        <p class="hint">예산에 맞춰 가장 알맞은 구성을 제안해 드립니다.</p>
       </div>
       <div class="field">
         <label for="f-due">희망 납품일 <span class="req">*</span></label>
@@ -71,21 +68,21 @@
     </div>
 
     <fieldset class="field">
-      <legend>의뢰 분야 <span class="req">*</span> <small>(여러 개 선택 가능)</small></legend>
+      <legend>의뢰 분야 <span class="req">*</span> <small>(복수 선택 가능)</small></legend>
       <div class="chips">
-        <label class="chip"><input type="checkbox" name="category" value="브랜드/홍보"><span>브랜드/홍보</span></label>
-        <label class="chip"><input type="checkbox" name="category" value="현장/인터뷰"><span>현장/인터뷰</span></label>
-        <label class="chip"><input type="checkbox" name="category" value="360VR"><span>360VR</span></label>
-        <label class="chip"><input type="checkbox" name="category" value="영화제작지원"><span>영화제작지원</span></label>
-        <label class="chip"><input type="checkbox" name="category" value="AI 홍보콘텐츠"><span>AI 홍보콘텐츠</span></label>
-        <label class="chip"><input type="checkbox" name="category" value="기타"><span>기타</span></label>
+        <label class="chip"><input type="checkbox" name="category" value="홍보 영상"><span>홍보 영상</span></label>
+        <label class="chip"><input type="checkbox" name="category" value="SNS 숏폼 광고"><span>SNS 숏폼 광고</span></label>
+        <label class="chip"><input type="checkbox" name="category" value="브랜드필름"><span>브랜드필름</span></label>
+        <label class="chip"><input type="checkbox" name="category" value="행사 스케치"><span>행사 스케치</span></label>
+        <label class="chip"><input type="checkbox" name="category" value="서비스 소개영상"><span>서비스 소개영상</span></label>
+        <label class="chip"><input type="checkbox" name="category" value="360VR 전시투어"><span>360VR 전시투어</span></label>
+        <label class="chip"><input type="checkbox" name="category" value="기타 영상(인터뷰/교육/강연)"><span>기타 영상 (인터뷰·교육·강연)</span></label>
       </div>
     </fieldset>
 
     <div class="field">
       <label for="f-message">의뢰 내용 <span class="req">*</span></label>
-      <textarea id="f-message" name="message" rows="7" required placeholder="영상의 목적, 분량, 참고 영상 등을 자유롭게 적어주세요."></textarea>
-    </div>
+      <textarea id="f-message" name="message" rows="8" required placeholder="영상의 목적, 사용할 곳(유튜브·SNS·행사 상영 등), 분량 등을 자유롭게 적어주세요.&#10;참고 영상 링크: 원하시는 분위기와 비슷한 영상이 있다면 링크를 적어주세요."></textarea>    </div>
 
     <!-- 자동 스팸 방지용 (사람에게는 보이지 않음) -->
     <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -109,11 +106,10 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <img class="footer-logo" src="../images/logo-white.png" alt="필름오늘 Film Oneul">
+    <img class="footer-logo" src="../images/logo-white.png?v=2" alt="필름오늘 Film Oneul">
     <dl class="footer-info">
       <div><dt>Address</dt><dd>경상남도 창원시 성산구 충혼로 91, 경남관광기업지원센터 116호</dd></div>
       <div><dt>Email</dt><dd><a href="mailto:manphist_co@naver.com">manphist_co@naver.com</a></dd></div>
-      <div><dt>Hours</dt><dd>평일 10:00 – 18:00</dd></div>
       <!-- 카카오톡 채널을 만들면 아래 주석을 풀고 링크를 넣으세요 -->
       <!-- <div><dt>KakaoTalk</dt><dd><a href="카카오톡채널링크" target="_blank" rel="noopener">카카오톡 채널 상담</a></dd></div> -->
     </dl>
@@ -123,6 +119,6 @@
 
 <a class="inquiry" href="./" aria-label="문의하기" title="문의하기"><img src="../images/inquiry.png" alt="문의하기"></a>
 
-<script src="../js/contact.js?v=1"></script>
+<script src="../js/contact.js?v=2"></script>
 </body>
 </html>
