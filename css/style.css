@@ -241,51 +241,88 @@ html.snap .works{
 .map-frame iframe{width:100%;height:100%;border:0;display:block}
 
 /* ===== Services 페이지 ===== */
-.svc{padding:88px var(--gutter) 0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+/* 구간마다 바탕색을 바꿔 리듬을 줌: 짙은 네이비 → 연회색 → 짙은 네이비 → 흰색 → 연회색 → 옅은 블루그레이 → 검정 하단바 */
+.svc{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.band{padding-left:var(--gutter);padding-right:var(--gutter)}
+.band-dark{background:var(--dark);color:#fff}
+.band-soft{background:#F3F5F6}
+.band-tint{background:#E4EBF0}
 .svc-eyebrow{font-family:Outfit,sans-serif;font-size:12px;font-weight:400;letter-spacing:.2em;color:var(--main)}
+.band-dark .svc-eyebrow{color:var(--point)}
+
+/* ① 첫 화면 (짙은 네이비) */
+.svc-top{padding-top:96px;padding-bottom:72px}
 .svc-intro h1{margin-top:18px;font-size:clamp(32px,4.2vw,54px);font-weight:700;line-height:1.25;letter-spacing:-.03em}
-.svc-lead{margin-top:24px;font-size:17px;line-height:1.8;color:#444}
-.svc-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:56px 0 40px}
-.svc-nav .pf-tab::after{content:"\2193"}   /* 아래쪽 화살표: 누르면 아래 설명으로 이동 */
-/* 서비스 하나: 왼쪽 번호·이름, 오른쪽 설명 */
-.svc-item{display:grid;grid-template-columns:1fr 2fr;gap:48px;padding:64px 0;border-top:1px solid var(--line);scroll-margin-top:var(--header-h)}
-.svc-num{font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;color:var(--mid)}
+.svc-intro h1 em{font-style:normal;color:var(--point)}
+.svc-lead{margin-top:24px;font-size:17px;line-height:1.8;color:rgba(255,255,255,.72)}
+/* ② 서비스 바로가기: 어두운 바탕 위 반투명 카드 */
+.svc-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:56px}
+.svc-nav .pf-tab{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:#fff}
+.svc-nav .pf-tab small{color:rgba(255,255,255,.5)}
+.svc-nav .pf-tab::after{content:"\2193";color:rgba(255,255,255,.5)}   /* 아래쪽 화살표: 누르면 아래 설명으로 이동 */
+.svc-nav .pf-tab:hover{background:var(--main);border-color:var(--main)}
+.svc-nav .pf-tab:hover::after{color:#fff;transform:translate(0,-40%)}
+
+/* ③ 서비스 하나 (연회색 바탕): 왼쪽 번호·이름, 오른쪽 설명 */
+.svc-items{padding-top:24px;padding-bottom:24px}
+.svc-item{display:grid;grid-template-columns:1fr 2fr;gap:48px;padding:64px 0;border-top:1px solid #DDE2E6;scroll-margin-top:var(--header-h)}
+.svc-item:first-child{border-top:0}
+.svc-num{font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;color:var(--main)}
 .svc-head h2{margin-top:12px;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
 .svc-body h3{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.4}
-.svc-body > p{margin-top:14px;font-size:16px;line-height:1.8;color:#444}
-.svc-list{margin-top:22px;list-style:none;display:flex;flex-direction:column;gap:8px}
-.svc-list li{position:relative;padding-left:18px;font-size:16px;line-height:1.6}
-.svc-list li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--main)}
-.svc-list b{font-weight:700}
-.svc-cases{margin-top:28px;padding:22px 26px;background:var(--sand)}
+.svc-body > p{margin-top:14px;font-size:16px;line-height:1.8;color:#4a4f55}
+/* 주요 업무: 작은 태그 모양 */
+.svc-list{margin-top:22px;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.svc-list li{padding:7px 14px;border:1px solid #D3DAE0;border-radius:999px;background:#fff;font-size:14px;line-height:1.4;color:#333}
+.svc-list li:has(b){background:var(--main);border-color:var(--main);color:#fff}
+.svc-list b{font-weight:600}
+/* 대표 사례: 흰 카드 */
+.svc-cases{margin-top:28px;padding:22px 26px;background:#fff;border-left:2px solid var(--main)}
 .svc-cases-title{font-size:13px;font-weight:700;color:var(--main);letter-spacing:.02em}
 .svc-cases ul{margin-top:10px;list-style:none;display:flex;flex-direction:column;gap:6px}
 .svc-cases li{font-size:15px;line-height:1.6;color:#333}
 .svc-cases li span{margin-left:6px;font-family:Outfit,sans-serif;font-size:13px;color:var(--mid)}
 .svc-cases em{font-style:normal;font-size:13px;color:var(--mid)}
+
 /* 다른 점·진행 과정·함께한 곳·인증 */
-.svc-block{padding:88px 0 0}
+.svc-block{padding-top:96px;padding-bottom:96px}
+.svc-info .svc-block{padding-bottom:0}
+.svc-info .svc-block:last-child{padding-bottom:96px}
 .svc-block-title{margin-top:12px;font-size:28px;font-weight:700;letter-spacing:-.02em}
-.svc-why{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.svc-why div{padding:28px 24px;border:1px solid var(--line)}
-.svc-why span{font-family:Outfit,sans-serif;font-size:13px;color:var(--main);letter-spacing:.1em}
-.svc-why h3{margin-top:14px;font-size:18px;font-weight:700;letter-spacing:-.02em}
-.svc-why p{margin-top:10px;font-size:15px;line-height:1.7;color:#555}
-.svc-process{margin-top:32px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink)}
-.svc-process li{padding:20px 16px 0 0;font-size:17px;font-weight:600}
-.svc-process li span{display:block;margin-bottom:6px;font-family:Outfit,sans-serif;font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--main)}
-.svc-partners{margin-top:32px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+/* ④ 다른 점 (짙은 네이비) */
+.svc-why{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.svc-why div{padding:28px 24px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+.svc-why span{font-family:Outfit,sans-serif;font-size:13px;color:var(--point);letter-spacing:.1em}
+.svc-why h3{margin-top:14px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.svc-why p{margin-top:10px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.65)}
+/* ⑤ 진행 과정 (흰색): 아이콘 원 5개를 가는 선으로 잇는 타임라인 */
+.svc-flow-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.svc-flow-head > p{font-size:16px;color:#4a4f55}
+.svc-steps{position:relative;margin-top:56px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.svc-steps::before{content:"";position:absolute;top:36px;left:10%;right:10%;height:1px;background:#C9D3DB}
+.svc-steps li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px}
+.step-icon{width:72px;height:72px;border-radius:50%;background:#fff;border:1px solid #C9D3DB;color:var(--main);
+  display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s}
+.step-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svc-steps li:last-child .step-icon,.svc-steps li:hover .step-icon{background:var(--main);border-color:var(--main);color:#fff}
+.step-num{margin-top:22px;font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;color:var(--main)}
+.svc-steps h3{margin-top:6px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.svc-steps p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--mid)}
+/* ⑥ 함께한 곳 (연회색) */
+.svc-partners{margin-top:36px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#DDE2E6;border:1px solid #DDE2E6}
 .svc-partners li{display:flex;align-items:center;justify-content:center;min-height:72px;padding:12px;text-align:center;
-  font-size:15px;color:#333;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.svc-cert{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  font-size:15px;color:#333;background:#fff}
+/* ⑦ 인증 */
+.svc-cert{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .svc-cert dl{border-top:1px solid var(--ink)}
-.svc-cert dl div{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.svc-cert dl div{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid #DDE2E6;font-size:15px}
 .svc-cert dt{width:150px;flex-shrink:0;font-weight:700}
-.svc-cert dd{color:#444}
-.svc-cta{margin-top:120px;padding:72px 0 96px;border-top:1px solid var(--line);text-align:center}
-.svc-cta h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.02em}
-.svc-cta p{margin-top:12px;font-size:16px;color:#555}
-.svc-cta .submit{display:inline-block;margin-top:28px}
+.svc-cert dd{color:#4a4f55}
+/* ⑧ 문의 안내 (옅은 블루그레이 띠): 왼쪽 문구, 오른쪽 버튼 */
+.svc-cta{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:64px;padding-bottom:64px}
+.svc-cta h2{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.02em}
+.svc-cta p{margin-top:10px;font-size:16px;color:#4a4f55}
+.svc-cta .submit{flex-shrink:0;display:inline-block}
 
 /* ===== 맨 아래 정보란 ===== */
 .site-footer{background:#000;color:rgba(255,255,255,.8);padding:32px var(--gutter) 24px;font-size:13px;line-height:1.5}
@@ -337,28 +374,41 @@ html.snap .works{
   .contact-map{margin-top:80px}
   .map-frame{aspect-ratio:4/3}
   .footer-info div{flex-direction:column;gap:4px}
-  .svc{padding-top:56px}
+  .svc-top{padding-top:56px;padding-bottom:48px}
   .svc-lead{font-size:15px}
   .svc-lead br{display:none}
-  .svc-nav{grid-template-columns:repeat(2,1fr);gap:8px;margin:40px 0 24px}
+  .svc-nav{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:40px}
   .svc-item{grid-template-columns:1fr;gap:20px;padding:48px 0}
   .svc-head h2{font-size:24px}
   .svc-body h3{font-size:18px}
   .svc-cases{padding:18px}
-  .svc-block{padding-top:64px}
+  .svc-block{padding-top:64px;padding-bottom:64px}
+  .svc-info .svc-block:last-child{padding-bottom:64px}
   .svc-block-title{font-size:24px}
   .svc-why{grid-template-columns:1fr}
-  .svc-process{grid-template-columns:1fr;border-top:0}
-  .svc-process li{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .svc-process li span{margin:0}
+  .svc-flow-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .svc-flow-head > p{font-size:15px}
+  .svc-steps{grid-template-columns:1fr;margin-top:36px}
+  .svc-steps::before{top:28px;bottom:28px;left:28px;right:auto;width:1px;height:auto}
+  .svc-steps li{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto auto;column-gap:18px;align-items:start;text-align:left;padding:0 0 22px}
+  .svc-steps li:last-child{padding-bottom:0}
+  .step-icon{grid-row:1 / span 3;width:56px;height:56px}
+  .step-icon svg{width:22px;height:22px}
+  .step-num{margin-top:6px}
+  .svc-steps h3{margin-top:2px;font-size:17px}
+  .svc-steps p{margin-top:4px}
+  .svc-steps p br{display:none}
   .svc-partners{grid-template-columns:repeat(2,1fr)}
+  .svc-partners li:last-child:nth-child(odd){grid-column:span 2}   /* 개수가 홀수일 때 마지막 칸을 가로로 채움 */
   .svc-partners li{min-height:60px;font-size:14px}
   .svc-cert{grid-template-columns:1fr;gap:24px}
   .svc-cert dl div{flex-direction:column;gap:2px}
-  .svc-cta{margin-top:80px;padding:56px 0 72px}
+  .svc-cta{flex-direction:column;align-items:flex-start;padding-top:48px;padding-bottom:56px}
 }
 @media(min-width:761px) and (max-width:1100px){
   .work-grid{grid-template-columns:repeat(2,1fr)}
   .svc-why{grid-template-columns:repeat(2,1fr)}
   .svc-partners{grid-template-columns:repeat(3,1fr)}
+  .svc-partners li:last-child:nth-child(3n+1){grid-column:span 3}
+  .svc-partners li:last-child:nth-child(3n+2){grid-column:span 2}
 }
