@@ -257,7 +257,8 @@ html.snap .works{
 /* ① 첫 화면 (짙은 네이비) */
 .svc-top{padding-top:96px;padding-bottom:72px}
 .svc-intro h1{margin-top:18px;font-size:clamp(32px,4.2vw,54px);font-weight:700;line-height:1.25;letter-spacing:-.03em}
-.svc-intro h1 em{font-style:normal;color:var(--point)}
+.svc-intro h1 em{font-style:normal;color:#8FD9C3}
+.svc-top{word-break:keep-all}
 .svc-lead{margin-top:24px;font-size:17px;line-height:1.8;color:rgba(255,255,255,.72)}
 /* ② 서비스 바로가기: 어두운 바탕 위 반투명 카드 */
 .svc-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:56px}
