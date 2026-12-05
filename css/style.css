@@ -166,9 +166,9 @@ html.snap .works{
 .pf-tab small{font-family:Outfit,sans-serif;font-size:11px;font-weight:400;letter-spacing:.14em;color:#85867F}
 .pf-tab strong{font-size:16px;font-weight:500;letter-spacing:-.01em}
 .pf-tab:hover{background:#EAE9E4;border-color:#C9C8C0}
-.pf-tab:hover::after{transform:translate(2px,-50%);color:var(--main)}
-.pf-tab[aria-current="page"]{background:var(--main);border-color:var(--main);color:#fff}   /* 지금 보고 있는 분류: 메인 색 */
-.pf-tab[aria-current="page"] small{color:rgba(255,255,255,.7)}
+.pf-tab:hover::after{transform:translate(2px,-50%);color:#3E9C86}
+.pf-tab[aria-current="page"]{background:#3E9C86;border-color:#3E9C86;color:#fff}   /* 지금 보고 있는 분류: 진한 민트 */
+.pf-tab[aria-current="page"] small{color:rgba(255,255,255,.75)}
 .pf-tab[aria-current="page"]::after{color:rgba(255,255,255,.85)}
 
 /* 포트폴리오: 작업 카드 목록 (한 줄에 4개) */
