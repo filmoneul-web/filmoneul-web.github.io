@@ -78,11 +78,14 @@ a{color:inherit;text-decoration:none}
   height:calc(100svh - var(--header-h));
   min-height:420px;
 }
-.hero-video{position:absolute;inset:0;overflow:hidden}
+.hero-video{position:absolute;inset:0;overflow:hidden;container-type:size}
 .hero-video iframe{
   position:absolute;top:50%;left:50%;
-  width:max(100%,177.78vh);       /* 16:9 영상이 화면을 꽉 채우도록 */
+  width:max(100%,177.78vh);       /* (예전 브라우저용) 16:9 영상이 화면을 꽉 채우도록 */
   height:max(100%,56.25vw);
+  /* 영상 영역(상단바 제외)의 실제 크기에 정확히 맞춰 꽉 채움 → 필요 이상 확대되지 않아 잘림 최소화 */
+  width:max(100cqw,177.78cqh);
+  height:max(100cqh,56.25cqw);
   transform:translate(-50%,-50%);
   border:0;pointer-events:none;
 }
