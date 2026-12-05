@@ -240,6 +240,53 @@ html.snap .works{
 .map-frame{margin-top:24px;aspect-ratio:16/8;background:#eee}
 .map-frame iframe{width:100%;height:100%;border:0;display:block}
 
+/* ===== Services 페이지 ===== */
+.svc{padding:88px var(--gutter) 0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.svc-eyebrow{font-family:Outfit,sans-serif;font-size:12px;font-weight:400;letter-spacing:.2em;color:var(--main)}
+.svc-intro h1{margin-top:18px;font-size:clamp(32px,4.2vw,54px);font-weight:700;line-height:1.25;letter-spacing:-.03em}
+.svc-lead{margin-top:24px;font-size:17px;line-height:1.8;color:#444}
+.svc-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:56px 0 40px}
+.svc-nav .pf-tab::after{content:"\2193"}   /* 아래쪽 화살표: 누르면 아래 설명으로 이동 */
+/* 서비스 하나: 왼쪽 번호·이름, 오른쪽 설명 */
+.svc-item{display:grid;grid-template-columns:1fr 2fr;gap:48px;padding:64px 0;border-top:1px solid var(--line);scroll-margin-top:var(--header-h)}
+.svc-num{font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;color:var(--mid)}
+.svc-head h2{margin-top:12px;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.svc-body h3{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.4}
+.svc-body > p{margin-top:14px;font-size:16px;line-height:1.8;color:#444}
+.svc-list{margin-top:22px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.svc-list li{position:relative;padding-left:18px;font-size:16px;line-height:1.6}
+.svc-list li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--main)}
+.svc-list b{font-weight:700}
+.svc-cases{margin-top:28px;padding:22px 26px;background:var(--sand)}
+.svc-cases-title{font-size:13px;font-weight:700;color:var(--main);letter-spacing:.02em}
+.svc-cases ul{margin-top:10px;list-style:none;display:flex;flex-direction:column;gap:6px}
+.svc-cases li{font-size:15px;line-height:1.6;color:#333}
+.svc-cases li span{margin-left:6px;font-family:Outfit,sans-serif;font-size:13px;color:var(--mid)}
+.svc-cases em{font-style:normal;font-size:13px;color:var(--mid)}
+/* 다른 점·진행 과정·함께한 곳·인증 */
+.svc-block{padding:88px 0 0}
+.svc-block-title{margin-top:12px;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.svc-why{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc-why div{padding:28px 24px;border:1px solid var(--line)}
+.svc-why span{font-family:Outfit,sans-serif;font-size:13px;color:var(--main);letter-spacing:.1em}
+.svc-why h3{margin-top:14px;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.svc-why p{margin-top:10px;font-size:15px;line-height:1.7;color:#555}
+.svc-process{margin-top:32px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink)}
+.svc-process li{padding:20px 16px 0 0;font-size:17px;font-weight:600}
+.svc-process li span{display:block;margin-bottom:6px;font-family:Outfit,sans-serif;font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--main)}
+.svc-partners{margin-top:32px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc-partners li{display:flex;align-items:center;justify-content:center;min-height:72px;padding:12px;text-align:center;
+  font-size:15px;color:#333;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc-cert{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.svc-cert dl{border-top:1px solid var(--ink)}
+.svc-cert dl div{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.svc-cert dt{width:150px;flex-shrink:0;font-weight:700}
+.svc-cert dd{color:#444}
+.svc-cta{margin-top:120px;padding:72px 0 96px;border-top:1px solid var(--line);text-align:center}
+.svc-cta h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.02em}
+.svc-cta p{margin-top:12px;font-size:16px;color:#555}
+.svc-cta .submit{display:inline-block;margin-top:28px}
+
 /* ===== 맨 아래 정보란 ===== */
 .site-footer{background:#000;color:rgba(255,255,255,.8);padding:32px var(--gutter) 24px;font-size:13px;line-height:1.5}
 .footer-inner{display:flex;flex-direction:column;gap:14px;align-items:flex-start}   /* 로고·정보·카피라이트를 왼쪽에 세로로 모음 */
@@ -290,7 +337,28 @@ html.snap .works{
   .contact-map{margin-top:80px}
   .map-frame{aspect-ratio:4/3}
   .footer-info div{flex-direction:column;gap:4px}
+  .svc{padding-top:56px}
+  .svc-lead{font-size:15px}
+  .svc-lead br{display:none}
+  .svc-nav{grid-template-columns:repeat(2,1fr);gap:8px;margin:40px 0 24px}
+  .svc-item{grid-template-columns:1fr;gap:20px;padding:48px 0}
+  .svc-head h2{font-size:24px}
+  .svc-body h3{font-size:18px}
+  .svc-cases{padding:18px}
+  .svc-block{padding-top:64px}
+  .svc-block-title{font-size:24px}
+  .svc-why{grid-template-columns:1fr}
+  .svc-process{grid-template-columns:1fr;border-top:0}
+  .svc-process li{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .svc-process li span{margin:0}
+  .svc-partners{grid-template-columns:repeat(2,1fr)}
+  .svc-partners li{min-height:60px;font-size:14px}
+  .svc-cert{grid-template-columns:1fr;gap:24px}
+  .svc-cert dl div{flex-direction:column;gap:2px}
+  .svc-cta{margin-top:80px;padding:56px 0 72px}
 }
 @media(min-width:761px) and (max-width:1100px){
   .work-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-why{grid-template-columns:repeat(2,1fr)}
+  .svc-partners{grid-template-columns:repeat(3,1fr)}
 }
