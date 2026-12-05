@@ -4,7 +4,14 @@
 /* Outfit 폰트 (상단 영문 메뉴에 사용) */
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap");
 :root{
-  --bg:#ffffff;
+  /* 색상: 바탕은 흰색, 버튼·선택 표시에만 블루그레이 */
+  --dark:#141A22;             /* 상단·하단바 */
+  --main:#3D5A73;             /* 버튼·선택 */
+  --main-hover:#324B60;
+  --point:#A9C4D6;            /* 포인트(밑줄·작은 영문 제목) */
+  --sand:#f4f4f5;             /* 탭·카드 (연회색) */
+  --sand-line:#e6e6ea;
+  --bg:#ffffff;               /* 페이지 바탕: 흰색 */
   --ink:#111111;
   --mid:#6b6b70;
   --line:#e6e6ea;
@@ -30,7 +37,7 @@ a{color:inherit;text-decoration:none}
   height:var(--header-h);
   display:flex;align-items:center;gap:44px;
   padding:0 var(--gutter);
-  background:#000;                 /* 상단바: 검정 */
+  background:#000;                 /* 상단바: 검정 (색상 조합과 별개로 유지) */
   border-bottom:1px solid #000;
 }
 .logo{display:flex;align-items:center;flex-shrink:0}
@@ -63,10 +70,10 @@ a{color:inherit;text-decoration:none}
 .site-nav .sub a[aria-current="page"]::after{display:none}
 
 /* 흰색 상단바 (포트폴리오 페이지): 흰 배경, 검정 글자, 검정 로고 */
-.site-header.light{background:#fff;border-bottom-color:var(--line)}
+.site-header.light{background:#fff;border-bottom-color:#e6e6ea}   /* 흰 상단바는 그대로 유지 */
 .site-header.light .site-nav a{color:#000}
 .site-header.light .site-nav a[aria-current="page"]::after{background:#000}
-.site-header.light .sub-box{background:#fff;border-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.site-header.light .sub-box{background:#fff;border-color:#e6e6ea;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .site-header.light .site-nav .sub a{color:#555}
 .site-header.light .site-nav .sub a:hover{background:#f4f4f5;color:#000}
 .site-header.light .site-nav .sub a[aria-current="page"]{color:#000}
@@ -144,15 +151,21 @@ html.snap .works{
 /* ===== 포트폴리오: 분류 탭 (4개 페이지) ===== */
 .pf{padding:28px var(--gutter) 120px}
 .pf-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:52px}
+/* 포트폴리오 분류 버튼: 작은 영문 라벨 + 이름, 오른쪽 ↘ 화살표, 차분한 웜그레이 카드 */
 .pf-tab{
-  display:flex;flex-direction:column;gap:12px;padding:26px 24px 28px;
-  background:#f4f4f5;border:1px solid var(--line);transition:background .15s,border-color .15s;
+  position:relative;display:flex;flex-direction:column;gap:7px;padding:16px 44px 16px 20px;
+  background:#F1F0EC;border:1px solid #DEDDD6;color:#26282B;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  transition:background .15s,border-color .15s,color .15s;
 }
-.pf-tab small{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--mid)}
-.pf-tab strong{font-size:20px;font-weight:700;letter-spacing:-.01em}
-.pf-tab:hover{border-color:#bbb}
-.pf-tab[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.pf-tab[aria-current="page"] small{color:rgba(255,255,255,.75)}
+.pf-tab::after{content:"\2198";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:15px;color:#8A8B86;transition:transform .15s,color .15s}
+.pf-tab small{font-family:Outfit,sans-serif;font-size:11px;font-weight:400;letter-spacing:.14em;color:#85867F}
+.pf-tab strong{font-size:16px;font-weight:500;letter-spacing:-.01em}
+.pf-tab:hover{background:#EAE9E4;border-color:#C9C8C0}
+.pf-tab:hover::after{transform:translate(2px,-50%);color:var(--main)}
+.pf-tab[aria-current="page"]{background:var(--main);border-color:var(--main);color:#fff}   /* 지금 보고 있는 분류: 메인 색 */
+.pf-tab[aria-current="page"] small{color:rgba(255,255,255,.7)}
+.pf-tab[aria-current="page"]::after{color:rgba(255,255,255,.85)}
 
 /* 포트폴리오: 작업 카드 목록 (한 줄에 4개) */
 .work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:56px 28px}
@@ -201,13 +214,13 @@ html.snap .works{
 .due{display:flex;align-items:center;gap:16px}
 .due input[type=date]{flex:1}
 .check{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;white-space:nowrap}
-.check input{width:18px;height:18px;accent-color:#000}
+.check input{width:18px;height:18px;accent-color:var(--main)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip input{position:absolute;opacity:0;pointer-events:none}
 .chip span{display:inline-block;padding:10px 18px;border:1px solid #d6d6db;font-size:15px;cursor:pointer;transition:all .15s}
 .chip span:hover{border-color:var(--ink)}
-.chip input:checked + span{background:#000;border-color:#000;color:#fff}
-.chip input:focus-visible + span{outline:2px solid #000;outline-offset:2px}
+.chip input:checked + span{background:var(--main);border-color:var(--main);color:#fff}
+.chip input:focus-visible + span{outline:2px solid var(--main);outline-offset:2px}
 .agree{white-space:normal;color:#444}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-msg{font-size:15px;font-weight:600}
@@ -215,10 +228,10 @@ html.snap .works{
 .form-msg.error{color:#d33}
 .form-msg.ok{color:#1a7f4b}
 .submit{
-  align-self:flex-start;padding:11px 40px;border:0;border-radius:4px;background:#1F5E6E;color:#fff;
+  align-self:flex-start;padding:11px 40px;border:0;border-radius:4px;background:var(--main);color:#fff;
   font:inherit;font-size:15px;font-weight:700;line-height:1.4;cursor:pointer;transition:background .15s;
 }
-.submit:hover{background:#184F5D}
+.submit:hover{background:var(--main-hover)}
 .submit:disabled{opacity:.5;cursor:default}
 
 .contact-map{margin-top:120px}
@@ -252,8 +265,8 @@ html.snap .works{
 }
 .inquiry svg,.kakao-chat svg{width:18px;height:18px;display:block;flex-shrink:0}
 .inquiry:hover,.kakao-chat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.26)}
-.inquiry{bottom:40px;background:#1F5E6E;color:#fff}
-.inquiry:hover{background:#184F5D}
+.inquiry{bottom:40px;background:var(--main);color:#fff}
+.inquiry:hover{background:var(--main-hover)}
 .kakao-chat{bottom:calc(40px + 46px + 12px);background:#FEE500;color:#191919}
 
 @media(max-width:760px){
@@ -266,9 +279,10 @@ html.snap .works{
   .site-nav{gap:12px;font-size:11px;letter-spacing:1px}
   .works{padding:64px var(--gutter) 80px}
   .pf-tabs{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:36px}
-  .pf-tab{padding:16px 14px;gap:6px}
-  .pf-tab small{font-size:11px}
-  .pf-tab strong{font-size:16px}
+  .pf-tab{padding:11px 34px 11px 13px;gap:4px}
+  .pf-tab::after{right:12px;font-size:13px}
+  .pf-tab small{font-size:10px}
+  .pf-tab strong{font-size:14px}
   .work-grid{grid-template-columns:1fr;gap:40px}
   .contact{padding:56px var(--gutter) 80px}
   .inquiry-form{margin-top:44px}
