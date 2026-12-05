@@ -298,7 +298,7 @@ html.snap .works{
 /* ⑤ 진행 과정 (흰색): 아이콘 원 5개를 가는 선으로 잇는 타임라인 */
 .svc-flow-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .svc-flow-head > p{font-size:16px;color:#4a4f55}
-.svc-steps{position:relative;margin-top:56px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.svc-steps{position:relative;margin-top:48px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
 .svc-steps::before{content:"";position:absolute;top:36px;left:10%;right:10%;height:1px;background:#C9D3DB}
 .svc-steps li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px}
 .step-icon{width:72px;height:72px;border-radius:50%;background:#fff;border:1px solid #C9D3DB;color:var(--main);
@@ -308,6 +308,12 @@ html.snap .works{
 .step-num{margin-top:22px;font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;color:var(--main)}
 .svc-steps h3{margin-top:6px;font-size:18px;font-weight:600;letter-spacing:-.02em}
 .svc-steps p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--mid)}
+/* 영상제작 / 콘텐츠개발 전환 버튼 */
+.flow-tabs{margin-top:36px;display:inline-flex;padding:4px;gap:4px;border-radius:999px;background:#F3F5F6;border:1px solid #DDE2E6}
+.flow-tabs button{padding:9px 22px;border:0;border-radius:999px;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--mid);cursor:pointer;transition:background .15s,color .15s}
+.flow-tabs button:hover{color:var(--ink)}
+.flow-tabs button[aria-selected="true"]{background:var(--main);color:#fff}
+.svc-steps[hidden]{display:none}
 /* ⑥ 함께한 곳 (연회색) */
 .svc-partners{margin-top:36px;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#DDE2E6;border:1px solid #DDE2E6}
 .svc-partners li{display:flex;align-items:center;justify-content:center;min-height:72px;padding:12px;text-align:center;
@@ -388,7 +394,9 @@ html.snap .works{
   .svc-why{grid-template-columns:1fr}
   .svc-flow-head{flex-direction:column;align-items:flex-start;gap:12px}
   .svc-flow-head > p{font-size:15px}
-  .svc-steps{grid-template-columns:1fr;margin-top:36px}
+  .svc-steps{grid-template-columns:1fr;margin-top:32px}
+  .flow-tabs{margin-top:28px}
+  .flow-tabs button{padding:8px 18px;font-size:14px}
   .svc-steps::before{top:28px;bottom:28px;left:28px;right:auto;width:1px;height:auto}
   .svc-steps li{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto auto;column-gap:18px;align-items:start;text-align:left;padding:0 0 22px}
   .svc-steps li:last-child{padding-bottom:0}
