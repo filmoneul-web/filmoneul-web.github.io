@@ -112,7 +112,11 @@ a{color:inherit;text-decoration:none}
   margin-left:-.045em}   /* F·O 글자 안쪽 여백(약 5~7px)을 보정해서 눈에 보이는 글자 끝선을 로고 끝선에 맞춤 */
 /* 줄 간격 줄이기: Film만 아래로 내려서 Oneul(과 그 아래 문구)의 위치는 그대로 둔다 */
 .hero-text h1 .l1{display:inline-block;transform:translateY(.15em)}
-.hero-text p{font-size:clamp(17px,1.8vw,24px);color:rgba(255,255,255,.9)}
+.hero-text p{word-break:keep-all}
+.hero-copy{font-size:clamp(22px,2.4vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.02em;color:#fff}
+.hero-copy em{font-style:normal;color:#8FD9C3}
+.hero-sub{margin-top:-4px;font-size:clamp(14px,1.15vw,17px);line-height:1.7;color:rgba(255,255,255,.72)}
+@media (max-width:760px){.hero-sub br{display:none}}
 .cta{
   align-self:flex-start;margin-top:32px;   /* 문구와 버튼 사이 간격 (예전 8px) */
   border:1.5px solid #fff;padding:9px 28px;font-weight:700;font-size:16px;color:#fff;
