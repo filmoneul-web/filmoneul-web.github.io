@@ -103,9 +103,9 @@ a{color:inherit;text-decoration:none}
 .hero-text{
   position:relative;z-index:2;height:100%;
   display:flex;flex-direction:column;justify-content:center;gap:20px;
-  /* 왼쪽 시작점 = 상단바 로고의 오른쪽 끝 */
-  padding:0 var(--pad) 0 calc(var(--gutter) + var(--logo-h) * var(--logo-ratio));
-  max-width:calc(var(--gutter) + var(--logo-h) * var(--logo-ratio) + 900px);
+  /* 왼쪽 시작점 = 상단바 로고의 왼쪽 끝 */
+  padding:0 var(--pad) 0 var(--gutter);
+  max-width:calc(var(--gutter) + 900px);
 }
 /* 큰 문구: 기존(7vw, 최대 104px)의 1.5배, 두 줄. 낮은 화면에서 넘치지 않도록 높이 기준 상한을 둠 */
 .hero-text h1{font-size:clamp(66px,min(10.5vw,17vh),156px);font-weight:800;line-height:1.05;letter-spacing:-.03em;
