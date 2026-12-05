@@ -9,7 +9,9 @@
   --mid:#6b6b70;
   --line:#e6e6ea;
   --header-h:88px;
-  --pad:48px;                 /* 좌우 여백 */
+  --pad:48px;                 /* 좌우 여백 (최소) */
+  --maxw:1200px;              /* 내용 최대 폭: 큰 모니터에서도 이 폭 안에 로고·내용·하단 정보가 한 줄로 정렬 */
+  --gutter:max(var(--pad), calc(50% - var(--maxw) / 2));   /* 실제 좌우 여백 = 최소 여백과 (화면-1200)/2 중 큰 값 */
   --logo-h:42px;              /* 상단바 로고 높이 (가로 약 109px) */
   --logo-ratio:2.586;         /* 로고 가로/세로 비율 (556×215) */
 }
@@ -27,7 +29,7 @@ a{color:inherit;text-decoration:none}
   position:sticky;top:0;z-index:50;
   height:var(--header-h);
   display:flex;align-items:center;gap:44px;
-  padding:0 var(--pad);
+  padding:0 var(--gutter);
   background:#000;                 /* 상단바: 검정 */
   border-bottom:1px solid #000;
 }
@@ -92,8 +94,8 @@ a{color:inherit;text-decoration:none}
   position:relative;z-index:2;height:100%;
   display:flex;flex-direction:column;justify-content:center;gap:20px;
   /* 왼쪽 시작점 = 상단바 로고의 오른쪽 끝 */
-  padding:0 var(--pad) 0 calc(var(--pad) + var(--logo-h) * var(--logo-ratio));
-  max-width:900px;
+  padding:0 var(--pad) 0 calc(var(--gutter) + var(--logo-h) * var(--logo-ratio));
+  max-width:calc(var(--gutter) + var(--logo-h) * var(--logo-ratio) + 900px);
 }
 /* 큰 문구: 기존(7vw, 최대 104px)의 1.5배, 두 줄. 낮은 화면에서 넘치지 않도록 높이 기준 상한을 둠 */
 .hero-text h1{font-size:clamp(66px,min(10.5vw,17vh),156px);font-weight:800;line-height:1.05;letter-spacing:-.03em;
@@ -108,7 +110,7 @@ a{color:inherit;text-decoration:none}
 }
 .cta:hover{background:#fff;color:var(--ink)}
 .scroll-hint{
-  position:absolute;z-index:2;left:var(--pad);bottom:26px;
+  position:absolute;z-index:2;left:var(--gutter);bottom:26px;
   font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.75);
 }
 
@@ -121,7 +123,7 @@ html.snap .works{
 }
 
 /* ===== 홈: 대표 작업 (준비 중) ===== */
-.works{padding:96px 48px 120px;text-align:center;border-top:1px solid var(--line)}
+.works{padding:96px var(--gutter) 120px;text-align:center;border-top:1px solid var(--line)}
 .works h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:28px;text-align:left}
 
 /* ===== Coming Soon ===== */
@@ -137,7 +139,7 @@ html.snap .works{
 .back:hover{color:var(--ink);border-color:var(--ink)}
 
 /* ===== 포트폴리오: 분류 탭 (4개 페이지) ===== */
-.pf{padding:28px var(--pad) 120px}
+.pf{padding:28px var(--gutter) 120px}
 .pf-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:52px}
 .pf-tab{
   display:flex;flex-direction:column;gap:12px;padding:26px 24px 28px;
@@ -168,7 +170,8 @@ html.snap .works{
 .pf-soon{min-height:42vh;display:flex;align-items:center;justify-content:center}
 
 /* ===== Contact 페이지 ===== */
-.contact{max-width:960px;margin:0 auto;padding:88px var(--pad) 120px}
+.contact{padding:88px var(--gutter) 120px}
+.contact-title,.inquiry-form{max-width:864px;margin-left:auto;margin-right:auto}   /* 문의 폼은 쓰기 편하게 좁게(가운데), 지도는 1200px 폭 */
 .contact-title{
   font-family:Outfit,"Pretendard Variable",Pretendard,sans-serif;
   font-size:clamp(28px,4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1;
@@ -222,14 +225,14 @@ html.snap .works{
 .map-frame iframe{width:100%;height:100%;border:0;display:block}
 
 /* ===== 맨 아래 정보란 ===== */
-.site-footer{background:#fff;color:#333;border-top:1px solid var(--line);padding:56px var(--pad) 40px;font-size:14px}
-.footer-inner{display:flex;flex-direction:column;gap:24px;align-items:flex-start}   /* 로고·정보·카피라이트를 왼쪽에 세로로 모음 */
-.footer-logo{height:36px;width:auto;display:block}
-.footer-info{display:flex;flex-direction:column;gap:10px}
+.site-footer{background:#000;color:rgba(255,255,255,.8);padding:32px var(--gutter) 24px;font-size:13px;line-height:1.5}
+.footer-inner{display:flex;flex-direction:column;gap:14px;align-items:flex-start}   /* 로고·정보·카피라이트를 왼쪽에 세로로 모음 */
+.footer-logo{height:30px;width:auto;display:block}
+.footer-info{display:flex;flex-direction:column;gap:3px}
 .footer-info div{display:flex;gap:16px}
-.footer-info dt{width:84px;flex-shrink:0;font-family:Outfit,sans-serif;font-weight:300;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#000;padding-top:2px}
-.footer-info a{color:#000;border-bottom:1px solid rgba(0,0,0,.35)}
-.copyright{margin-top:24px;font-size:12px;color:#888}
+.footer-info dt{width:84px;flex-shrink:0;font-family:Outfit,sans-serif;font-weight:400;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#fff;padding-top:2px}
+.footer-info a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+.copyright{margin-top:12px;font-size:12px;color:rgba(255,255,255,.5)}
 
 /* ===== 오른쪽 아래 고정 문의하기 버튼 ===== */
 /* 오른쪽 아래 두 버튼: 둘 다 알약 모양, 아이콘 + 글씨 한 줄, 오른쪽 끝 맞춤
@@ -258,13 +261,13 @@ html.snap .works{
   .inquiry{bottom:20px}
   .kakao-chat{bottom:calc(20px + 42px + 10px)}
   .site-nav{gap:12px;font-size:11px;letter-spacing:1px}
-  .works{padding:64px 20px 80px}
+  .works{padding:64px var(--gutter) 80px}
   .pf-tabs{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:36px}
   .pf-tab{padding:16px 14px;gap:6px}
   .pf-tab small{font-size:11px}
   .pf-tab strong{font-size:16px}
   .work-grid{grid-template-columns:1fr;gap:40px}
-  .contact{padding:56px var(--pad) 80px}
+  .contact{padding:56px var(--gutter) 80px}
   .inquiry-form{margin-top:44px}
   .field-row{grid-template-columns:1fr}
   .contact-map{margin-top:80px}
